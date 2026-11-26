@@ -1,0 +1,23 @@
+# dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# data is fetched locally from Yahoo Finance, Ken French and FRED and must not be redistributed
+public/data/
+
+# reference screenshots and private planning notes (never published)
+references/
+PLAN.md
+
+# local editor, OS and tool files
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# secrets
+.env
+.env.*

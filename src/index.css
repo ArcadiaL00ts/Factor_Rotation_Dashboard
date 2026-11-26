@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Factor Rotation Dashboard tokens. Dark, with a faint violet cast (the prism) so it reads as its
+   own product next to the Sector Rotation Monitor. Components use only these tokens. */
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg: #0b0a10;
+  --color-surface: #121119;
+  --color-surface-2: #191822;
+  --color-surface-3: #221f2d;
+  --color-raised: #15141d;
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-line-2: rgba(255, 255, 255, 0.12);
+  --color-grid: #24222e;
+  --color-axis: #3b3848;
+
+  --color-ink: #ecebf2;
+  --color-ink-2: #a9a7b8;
+  --color-ink-3: #85839a;
+
+  /* polarity: blue = favored / up, orange = disfavored / down (validated CVD-safe pair) */
+  --color-pos: #5cb0f5;
+  --color-neg: #f08c50;
+  --color-pos-mark: #3a9ff0;
+  --color-neg-mark: #ec7a3a;
+  --color-neutral-mark: #34313f;
+
+  --color-accent: #b494ff;
+  --color-warn: #e6c84f;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background:
+    radial-gradient(1100px 520px at 0% -12%, rgba(180, 148, 255, 0.07), transparent 60%),
+    radial-gradient(800px 420px at 100% -6%, rgba(58, 159, 240, 0.05), transparent 60%),
+    var(--color-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
+/* Stat tiles (Factor Pulse): flat dark card; on hover a factor-tinted grid fades in, a glow
+   follows the cursor and the edge lights up. Per-tile colors come in as --c-* custom properties. */
+.tech-tile {
+  background: #0e0d14;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  transition: box-shadow 0.35s ease, background-color 0.35s ease;
+}
+.tech-tile:hover,
+.tech-tile:focus-visible {
+  background: #100f17;
+  box-shadow: inset 0 0 0 1px var(--c-edge), 0 18px 36px -22px var(--c-edge);
+}
+.tech-tile-grid,
+.tech-tile-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.tech-tile-grid {
+  background-image:
+    linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 14px 14px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(140% 120% at 50% 0%, #000 30%, transparent 85%);
+  transform: scale(1.06);
+  transition: opacity 0.45s ease, transform 0.6s ease;
+}
+.tech-tile-glow {
+  background:
+    radial-gradient(180px circle at var(--mx, 50%) var(--my, 0%), var(--c-glow), transparent 70%),
+    linear-gradient(180deg, var(--c-glow), transparent 55%);
+}
+.tech-tile:hover .tech-tile-grid,
+.tech-tile:focus-visible .tech-tile-grid { opacity: 1; transform: scale(1); }
+.tech-tile:hover .tech-tile-glow,
+.tech-tile:focus-visible .tech-tile-glow { opacity: 1; }
+
+::-webkit-scrollbar { height: 8px; width: 8px; }
+::-webkit-scrollbar-thumb { background: #2a2736; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
